@@ -46,6 +46,10 @@ for embedding in embeddings:
     print(f"Length of embedding: {len(embedding)}")
     print(f"First 5 numbers of embedding: {embedding[:5]}")
 
+for sentence, embedding in zip(sentences, embeddings):
+    print(f"{sentence!r}: {embedding[:5]}")
+
+
 
 def cosin_similarity(a, b):
     if len(a) != len(b):
@@ -63,11 +67,14 @@ def cosin_similarity(a, b):
 
     for i in range(dim):
         factor_1 += a[i] ** 2
-        factor_2 += a[i] ** 2
+        factor_2 += b[i] ** 2
 
     denominator = math.sqrt(factor_1) * math.sqrt(factor_2)
 
     return numerator / denominator
 
 
-print(f"Cosine similarity: {cosin_similarity(embeddings[1], embeddings[2])}")
+for i in range(len(sentences)):
+    for j in range(i+1, len(sentences)):
+        similarity = cosin_similarity(embeddings[i], embeddings[j])
+        print(f"Cosine similarity between '{sentences[i]}' and '{sentences[j]}': {similarity}")
