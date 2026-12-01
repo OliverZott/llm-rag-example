@@ -3,6 +3,15 @@
 A tiny Python project to learn how **local LLMs**, **RAG** and **vector databases** work together.
 Use case: ask questions about a few paleontology papers and get answers grounded in those papers.
 
+## Setup
+
+```bash
+python -m venv .venv
+.\venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install --upgrade -r ./requirements.txt 
+```
+
 ---
 
 ## 1. The Big Picture

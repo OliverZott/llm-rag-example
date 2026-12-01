@@ -2,7 +2,7 @@
 
 import ollama
 
-MODEL = "qwen3.5:9b"
+MODEL = "qwen3.5:4b"
 
 messages = [
     # System prompt: sets the role / behavior of the model

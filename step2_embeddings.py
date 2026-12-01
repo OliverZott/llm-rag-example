@@ -4,32 +4,6 @@ import math
 
 import ollama
 
-# MODEL = "qwen3.5:4b"
-
-# messages = [
-#     # System prompt: sets the role / behavior of the model
-#     {
-#         "role": "system",
-#         "content": "You are a paleontology expert. Answer in 2-3 sentences.",
-#     },
-#     # User prompt: the actual question
-#     {"role": "user", "content": "How big was a Tyrannosaurus rex?"},
-# ]
-
-# # stream=True -> get the answer token by token (like ChatGPT typing)
-# stream = ollama.chat(
-#     model=MODEL,
-#     messages=messages,
-#     stream=True,
-#     think=True,  # Qwen can "think" first; off = faster, shorter
-#     options={"temperature": 0.7},  # 0 = deterministic, higher = more creative
-# )
-
-# for chunk in stream:
-#     print(chunk.message.content, end="", flush=True)
-# print()
-
-
 sentences = [
     "Velociraptor had feathers on its arms.",
     "Triceratops used its horns for defense.",
@@ -48,7 +22,6 @@ for embedding in embeddings:
 
 for sentence, embedding in zip(sentences, embeddings):
     print(f"{sentence!r}: {embedding[:5]}")
-
 
 
 def cosin_similarity(a, b):
@@ -75,6 +48,8 @@ def cosin_similarity(a, b):
 
 
 for i in range(len(sentences)):
-    for j in range(i+1, len(sentences)):
+    for j in range(i + 1, len(sentences)):
         similarity = cosin_similarity(embeddings[i], embeddings[j])
-        print(f"Cosine similarity between '{sentences[i]}' and '{sentences[j]}': {similarity}")
+        print(
+            f"Cosine similarity between '{sentences[i]}' and '{sentences[j]}': {similarity}"
+        )

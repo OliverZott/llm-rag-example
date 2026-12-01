@@ -24,13 +24,15 @@ client.create_collection(
     vectors_config=VectorParams(size=768, distance=Distance.COSINE),
 )
 
-# 3. Embed the sentencesand store each one as a "point":
-#       id + vector + payload (the orig. text)
+
+# 3.1 Use Ollama + nomic-embed-textto embed the sentencesand
 vectors = ollama.embed(
     model=EMBED_MODEL,
     input=["search_document: " + s for s in sentences],
 ).embeddings
 
+# 3.2 Store each sentence as a "point":
+#       id + vector + payload (the orig. text)
 client.upsert(
     collection_name="sentences",
     points=[
@@ -39,11 +41,12 @@ client.upsert(
     ],
 )
 
+
 # 4. Search: embed the question, ask quadrant for the top-k closest points
 question = "Which dinosaur had feathers?"
 query_vector = ollama.embed(
     model=EMBED_MODEL,
-    input="search query: " + question,
+    input="search_query: " + question,
 ).embeddings[0]
 
 response = client.query_points(
@@ -51,6 +54,7 @@ response = client.query_points(
     query=query_vector,
     limit=5,
 )
+
 hits = response.points
 
 for hit in hits:
