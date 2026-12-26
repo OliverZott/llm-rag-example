@@ -1,19 +1,25 @@
-"""Step 1: Turn sentences into vectors and measure which one are asimilar in meaning."""
+"""
+Step 2: Turn sentences into vectors and measure which one are asimilar in meaning.
+
+- create embeddings (768 dim vectors)
+- use cosin similarity to compare sentences
+"""
 
 import math
 
 import ollama
 
+EMBED_MODEL = "nomic-embed-text"
+
 sentences = [
     "Velociraptor had feathers on its arms.",
-    "Triceratops used its horns for defense.",
+    "Velociraptor was 2m in legth and weighing about 15kg.",
     "T. rex had teeth as big as bananas.",
     "Mix flour, sugar and eggs to bake a cake.",
     "The stock market fell sharply today.",
 ]
 
-response = ollama.embed(model="nomic-embed-text", input=sentences)
-
+response = ollama.embed(model=EMBED_MODEL, input=sentences)
 embeddings = response.embeddings
 
 for embedding in embeddings:

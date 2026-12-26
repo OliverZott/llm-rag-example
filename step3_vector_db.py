@@ -1,3 +1,11 @@
+"""
+Step 3: Vectorize example sentences and use vector database to get cosin similarities.
+
+- create qdrant client and collection
+- embed sentences and stores as points using document/query task prefixes pairing for nomic -> https://huggingface.co/nomic-ai/nomic-embed-text-v1.5
+-
+"""
+
 import ollama
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, PointStruct, VectorParams
@@ -26,6 +34,7 @@ client.create_collection(
 
 
 # 3.1 Use Ollama + nomic-embed-textto embed the sentencesand
+# using task instruction prefix  for embedding texts as documents
 vectors = ollama.embed(
     model=EMBED_MODEL,
     input=["search_document: " + s for s in sentences],

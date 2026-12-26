@@ -1,8 +1,12 @@
-"""Step 1: Talk to the local LLM via Ollama."""
+"""
+Step 1: Talk to the local LLM via Ollama.
+
+Try different options: e.g. Temperature
+"""
 
 import ollama
 
-MODEL = "qwen3.5:4b"
+MODEL = "qwen3.5:9b"
 
 messages = [
     # System prompt: sets the role / behavior of the model
@@ -17,15 +21,13 @@ messages = [
     },
 ]
 
-# stream=True -> get the answer token by token (like ChatGPT typing)
 stream = ollama.chat(
     model=MODEL,
     messages=messages,
-    stream=True,
+    stream=True,  # true: get the answer token by token (like ChatGPT typing)
     think=False,  # Qwen can "think" first; off = faster, shorter
-    options={"temperature": 0.7},  # 0 = deterministic, higher = more creative
+    options={"temperature": 0.4},  # 0 = deterministic, higher = more creative
 )
 
 for chunk in stream:
     print(chunk.message.content, end="", flush=True)
-print()
