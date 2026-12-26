@@ -12,6 +12,20 @@ python -m pip install --upgrade pip
 pip install --upgrade -r ./requirements.txt 
 ```
 
+## Run examples
+
+   ```bash
+   ollama serve
+   ollama list
+   ollama ps # shows models currently loaded
+   ollama pull qwen3.5:9b # download model if needed
+   ```
+
+  ```bash
+  cd C:\repos\llm-rag-example
+  python .\step1_chat.py
+  ```
+
 ---
 
 ## 1. The Big Picture
