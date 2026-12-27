@@ -84,13 +84,13 @@ llm-rag-example/
 
 Each step is small and runnable on its own.
 
-- [ ] **Step 0 – Setup**
+- [x] **Step 0 – Setup**
   Install Ollama, pull models (`ollama pull llama3.2:3b`, `ollama pull nomic-embed-text`), create venv.
-- [ ] **Step 1 – Talk to the LLM**
+- [x] **Step 1 – Talk to the LLM**
   Python script that sends a question to the local LLM. *Learn:* prompts, tokens, temperature.
-- [ ] **Step 2 – Embeddings**
+- [x] **Step 2 – Embeddings**
   Embed a few sentences, compare them with cosine similarity. *Learn:* what a vector "means".
-- [ ] **Step 3 – Vector DB**
+- [x] **Step 3 – Vector DB**
   Store sentences in Qdrant and search them. *Learn:* collections, points, similarity search, top-k.
 - [ ] **Step 4 – Ingest papers** (`ingest.py`)
   Read PDFs, split into chunks (~500 words, small overlap), store with metadata (file, page). *Learn:* chunking.
